@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Theophilus Nyame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!--
+    ============================================================
+    LOGIN SCREEN
+    NOTE: This is a front-end-only password gate.
+    It is NOT real security. Anyone with access to the source
+    code can see or change the password in admin.js.
+    This is intended for personal use on a private machine only.
+    For real security, use a backend authentication system.
+    ============================================================
+  -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="login-logo-name">Theophilus Nyame</span>
+        <span class="login-logo-badge">Admin</span>
+      </div>
+      <h1 class="login-title">Dashboard Login</h1>
+      <p class="login-sub">Sign in to manage your portfolio content.</p>
+      <div class="warn-box">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>This is a convenience-only login. The password is stored in admin.js and is not cryptographically secure. Do not use this on a shared or public machine.</span>
+      </div>
+      <div class="field-group">
+        <label for="loginPwd">Password</label>
+        <input type="password" id="loginPwd" placeholder="Enter admin password" autocomplete="current-password" />
+      </div>
+      <div id="loginError" class="login-error hidden">Incorrect password. Please try again.</div>
+      <button class="btn btn-primary btn-full" id="loginBtn">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <p class="login-hint">Default password: <code>admin2026</code> — change it in <code>js/admin.js</code></p>
+    </div>
+  </div>
+
+  <!-- ADMIN SHELL -->
+  <div id="adminShell" class="admin-shell hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Admin navigation">
+      <div class="sidebar-logo">
+        <div>
+          <div class="sidebar-logo-text">Portfolio Admin</div>
+          <div class="sidebar-logo-sub">Theophilus Nyame</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="snav-item active" data-page="overview">
+          <i class="fas fa-th-large"></i><span>Overview</span>
+        </button>
+        <button class="snav-item" data-page="profile">
+          <i class="fas fa-user-edit"></i><span>Profile</span>
+        </button>
+        <button class="snav-item" data-page="projects">
+          <i class="fas fa-folder-open"></i><span>Projects</span>
+        </button>
+        <button class="snav-item" data-page="skills">
+          <i class="fas fa-code"></i><span>Skills</span>
+        </button>
+        <button class="snav-item" data-page="certificates">
+          <i class="fas fa-award"></i><span>Certificates</span>
+        </button>
+        <button class="snav-item" data-page="gallery">
+          <i class="fas fa-images"></i><span>Gallery</span>
+        </button>
+        <button class="snav-item" data-page="social">
+          <i class="fas fa-share-alt"></i><span>Social Links</span>
+        </button>
+        <button class="snav-item" data-page="cv">
+          <i class="fas fa-file-pdf"></i><span>CV / Resume</span>
+        </button>
+        <button class="snav-item" data-page="export">
+          <i class="fas fa-download"></i><span>Export Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="sidebar-view-link">
+          <i class="fas fa-external-link-alt"></i> View Portfolio
+        </a>
+        <button class="sidebar-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+      <header class="topbar">
+        <button class="topbar-toggle" id="topbarToggle" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <span class="topbar-title" id="topbarTitle">Overview</span>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-ghost" id="previewBtn">
+            <i class="fas fa-eye"></i> Preview
+          </button>
+          <button class="btn btn-sm btn-primary" id="globalSaveBtn">
+            <i class="fas fa-save"></i> Save Draft
+          </button>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <div class="tab-page active" id="page-overview">
+        <h2 class="tab-page-title">Overview</h2>
+        <div class="ov-cards">
+          <div class="ov-card">
+            <div class="ov-card-icon"><i class="fas fa-folder-open"></i></div>
+            <div><span class="ov-card-num" id="ov-projects">—</span><span class="ov-card-label">Projects</span></div>
+          </div>
+          <div class="ov-card">
+            <div class="ov-card-icon"><i class="fas fa-award"></i></div>
+            <div><span class="ov-card-num" id="ov-certs">—</span><span class="ov-card-label">Certificates</span></div>
+          </div>
+          <div class="ov-card">
+            <div class="ov-card-icon"><i class="fas fa-code"></i></div>
+            <div><span class="ov-card-num" id="ov-skills">—</span><span class="ov-card-label">Skills</span></div>
+          </div>
+          <div class="ov-card">
+            <div class="ov-card-icon"><i class="fas fa-images"></i></div>
+            <div><span class="ov-card-num" id="ov-gallery">—</span><span class="ov-card-label">Gallery Items</span></div>
+          </div>
+        </div>
+        <div class="cv-path-row">
+          <i class="fas fa-file-pdf" style="color:var(--blue)"></i>
+          <span style="color:var(--text-muted);font-size:0.82rem">CV path:</span>
+          <code id="ov-cv-path">—</code>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>How this works</strong>
+            All your edits are saved to your browser's local storage as a draft.
+            When you're ready to publish, go to <strong>Export Data</strong>,
+            download the JSON file, and replace <code>data/site-data.json</code>
+            in your GitHub repository. The portfolio updates automatically after you commit.
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="tab-page" id="page-profile">
+        <h2 class="tab-page-title">Profile Settings</h2>
+        <div class="form-card">
+          <div class="form-row-2">
+            <div class="field-group"><label>Full Name</label><input type="text" id="pf-name" /></div>
+            <div class="field-group"><label>Job Title</label><input type="text" id="pf-title" /></div>
+          </div>
+          <div class="field-group"><label>Hero Tagline / Quote</label><input type="text" id="pf-tagline" /></div>
+          <div class="field-group"><label>Bio — Paragraph 1</label><textarea id="pf-bio" rows="3"></textarea></div>
+          <div class="field-group"><label>Bio — Paragraph 2</label><textarea id="pf-bio2" rows="3"></textarea></div>
+          <div class="form-row-2">
+            <div class="field-group"><label>University</label><input type="text" id="pf-university" /></div>
+            <div class="field-group"><label>Degree</label><input type="text" id="pf-degree" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group"><label>Email</label><input type="email" id="pf-email" /></div>
+            <div class="field-group"><label>Phone</label><input type="text" id="pf-phone" /></div>
+          </div>
+          <div class="field-group"><label>Location</label><input type="text" id="pf-location" /></div>
+          <div class="field-group">
+            <label>Profile Photo Path</label>
+            <input type="text" id="pf-avatar" />
+            <p class="field-hint">e.g. <code>assets/images/profile.jpg</code> — upload the file to that folder in your repo</p>
+          </div>
+          <button class="btn btn-primary" id="saveProfileBtn"><i class="fas fa-save"></i> Save Profile</button>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="tab-page" id="page-projects">
+        <h2 class="tab-page-title">Manage Projects</h2>
+        <div class="section-toolbar">
+          <h3>All Projects</h3>
+          <button class="btn btn-sm btn-primary" id="addProjectBtn"><i class="fas fa-plus"></i> Add Project</button>
+        </div>
+        <div class="items-list" id="projectsList"></div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="tab-page" id="page-skills">
+        <h2 class="tab-page-title">Manage Skills</h2>
+        <div class="skill-sub-tabs">
+          <button class="sstab active" data-sp="technical">Technical</button>
+          <button class="sstab" data-sp="datascience">Data Science</button>
+          <button class="sstab" data-sp="soft">Soft Skills</button>
+        </div>
+        <div class="sskill-panel active" id="sp-technical">
+          <div class="section-toolbar"><h3>Technical Skills</h3>
+            <button class="btn btn-sm btn-primary" onclick="addBarSkill('technical')"><i class="fas fa-plus"></i> Add</button></div>
+          <div id="list-technical"></div>
+        </div>
+        <div class="sskill-panel" id="sp-datascience">
+          <div class="section-toolbar"><h3>Data Science Skills</h3>
+            <button class="btn btn-sm btn-primary" onclick="addBarSkill('datascience')"><i class="fas fa-plus"></i> Add</button></div>
+          <div id="list-datascience"></div>
+        </div>
+        <div class="sskill-panel" id="sp-soft">
+          <div class="section-toolbar"><h3>Soft Skills</h3>
+            <button class="btn btn-sm btn-primary" onclick="addSoftSkill()"><i class="fas fa-plus"></i> Add</button></div>
+          <div class="items-list" id="list-soft"></div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATES -->
+      <div class="tab-page" id="page-certificates">
+        <h2 class="tab-page-title">Manage Certificates</h2>
+        <div class="section-toolbar">
+          <h3>All Certificates</h3>
+          <button class="btn btn-sm btn-primary" id="addCertBtn"><i class="fas fa-plus"></i> Add Certificate</button>
+        </div>
+        <div class="items-list" id="certsList"></div>
+      </div>
+
+      <!-- GALLERY -->
+      <div class="tab-page" id="page-gallery">
+        <h2 class="tab-page-title">Manage Gallery</h2>
+        <div class="section-toolbar">
+          <h3>All Photos</h3>
+          <button class="btn btn-sm btn-primary" id="addGalleryBtn"><i class="fas fa-plus"></i> Add Photo</button>
+        </div>
+        <div class="items-list" id="galleryList"></div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="tab-page" id="page-social">
+        <h2 class="tab-page-title">Manage Social Links</h2>
+        <div class="section-toolbar">
+          <h3>All Links</h3>
+          <button class="btn btn-sm btn-primary" id="addSocialBtn"><i class="fas fa-plus"></i> Add Link</button>
+        </div>
+        <div class="items-list" id="socialList"></div>
+      </div>
+
+      <!-- CV -->
+      <div class="tab-page" id="page-cv">
+        <h2 class="tab-page-title">CV / Resume</h2>
+        <div class="info-box" style="margin-bottom:20px">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>How to update your CV</strong>
+            <ol>
+              <li>Add your PDF to the <code>assets/cv/</code> folder in your repository</li>
+              <li>Enter the path below and click Save</li>
+              <li>Export the JSON and commit both files to GitHub</li>
+            </ol>
+          </div>
+        </div>
+        <div class="form-card">
+          <div class="field-group">
+            <label>CV File Path</label>
+            <input type="text" id="cv-path" placeholder="assets/cv/Theophilus_Nyame_CV.pdf" />
+          </div>
+          <div class="field-group">
+            <label>Local Preview <span style="font-weight:400;color:var(--text-muted)">(select a PDF from your computer — preview only, nothing is uploaded)</span></label>
+            <input type="file" id="cv-file-input" accept="application/pdf" />
+          </div>
+          <div class="cv-preview-wrap hidden" id="cv-preview-wrap">
+            <iframe id="cv-iframe" title="CV Preview"></iframe>
+          </div>
+          <div style="margin-top:16px">
+            <button class="btn btn-primary" id="saveCvBtn"><i class="fas fa-save"></i> Save CV Path</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPORT -->
+      <div class="tab-page" id="page-export">
+        <h2 class="tab-page-title">Export Site Data</h2>
+        <div class="info-box success" style="margin-bottom:20px">
+          <i class="fas fa-check-circle"></i>
+          <div>
+            <strong>How to publish your changes</strong>
+            <ol>
+              <li>Click <strong>Download JSON</strong> below</li>
+              <li>Open your GitHub repository and go to the <code>data/</code> folder</li>
+              <li>Upload the downloaded file, replacing the existing <code>site-data.json</code></li>
+              <li>Commit — GitHub Pages rebuilds in ~30 seconds</li>
+            </ol>
+          </div>
+        </div>
+        <div class="export-preview">
+          <div class="export-preview-header">
+            <span>site-data.json preview</span>
+            <button class="btn btn-sm btn-ghost" id="refreshPreview" style="color:rgba(255,255,255,0.5);border-color:rgba(255,255,255,0.15)">
+              <i class="fas fa-sync"></i> Refresh
+            </button>
+          </div>
+          <pre class="export-preview-code" id="exportCode"></pre>
+        </div>
+        <div class="export-actions">
+          <button class="btn btn-primary" id="downloadJsonBtn">
+            <i class="fas fa-download"></i> Download JSON
+          </button>
+          <button class="btn btn-ghost" id="clearDraftBtn">
+            <i class="fas fa-trash-alt"></i> Clear Draft
+          </button>
+        </div>
+      </div>
+
+    </main><!-- /admin-main -->
+  </div><!-- /adminShell -->
+
+  <!-- PROJECT MODAL -->
+  <div class="modal" id="projectModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="projectModalTitle">Add Project</h3>
+        <button class="modal-close" id="closeProjectModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group"><label>Title</label><input type="text" id="pm-title" /></div>
+        <div class="field-group"><label>Description</label><textarea id="pm-desc" rows="3"></textarea></div>
+        <div class="field-group">
+          <label>Tools (comma-separated)</label>
+          <input type="text" id="pm-tools" placeholder="Python, Pandas, Scikit-learn" />
+        </div>
+        <div class="field-group">
+          <label>Image Path</label>
+          <input type="text" id="pm-image" placeholder="assets/projects/my-project.jpg" />
+        </div>
+        <div class="field-group"><label>GitHub URL</label><input type="url" id="pm-github" /></div>
+        <div class="field-group"><label>Live Demo URL (optional)</label><input type="url" id="pm-demo" /></div>
+        <div class="field-group">
+          <label>Featured?</label>
+          <select id="pm-featured"><option value="false">No</option><option value="true">Yes</option></select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm btn-ghost" id="cancelProjectModal">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="saveProjectModal"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL -->
+  <div class="modal" id="certModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="certModalTitle">Add Certificate</h3>
+        <button class="modal-close" id="closeCertModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group"><label>Title</label><input type="text" id="cm-title" /></div>
+        <div class="field-group"><label>Issuer</label><input type="text" id="cm-issuer" /></div>
+        <div class="field-group"><label>Date / Year</label><input type="text" id="cm-date" /></div>
+        <div class="field-group">
+          <label>Image Path</label>
+          <input type="text" id="cm-image" placeholder="assets/certificates/cert.jpg" />
+        </div>
+        <div class="field-group"><label>Credential URL</label><input type="url" id="cm-link" /></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm btn-ghost" id="cancelCertModal">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="saveCertModal"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY MODAL -->
+  <div class="modal" id="galleryModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="galleryModalTitle">Add Gallery Photo</h3>
+        <button class="modal-close" id="closeGalleryModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label>Image Path</label>
+          <input type="text" id="gm-image" placeholder="assets/gallery/photo.jpg" />
+        </div>
+        <div class="field-group"><label>Caption</label><input type="text" id="gm-caption" /></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm btn-ghost" id="cancelGalleryModal">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="saveGalleryModal"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MODAL -->
+  <div class="modal" id="socialModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="socialModalTitle">Add Social Link</h3>
+        <button class="modal-close" id="closeSocialModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group"><label>Platform Name</label><input type="text" id="sm-platform" placeholder="GitHub" /></div>
+        <div class="field-group"><label>URL</label><input type="url" id="sm-url" placeholder="https://github.com/username" /></div>
+        <div class="field-group">
+          <label>Font Awesome Icon Class</label>
+          <input type="text" id="sm-icon" placeholder="fab fa-github" />
+          <p class="field-hint">Find icons at <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com/icons</a></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm btn-ghost" id="cancelSocialModal">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="saveSocialModal"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "profile": {
+    "name": "Theophilus Nyame",
+    "title": "Data Scientist & Mathematics Student",
+    "tagline": "Turning data into insights, and insights into intelligent decisions.",
+    "bio": "I'm a final-year BSc. Mathematics student at the University of Mines and Technology (UMaT), Tarkwa, with a deep passion for data science, machine learning, and statistical modeling. I bridge the gap between rigorous mathematical theory and real-world data challenges — transforming raw numbers into meaningful patterns and actionable intelligence. My foundation in pure and applied mathematics gives me a unique edge in designing models that are not only accurate, but also theoretically sound.",
+    "bio2": "When I'm not wrangling datasets, I enjoy exploring research papers, contributing to open-source projects, and finding creative ways to visualize complex information. I believe that great data science is as much about storytelling as it is about computation.",
+    "university": "University of Mines and Technology (UMaT), Tarkwa",
+    "degree": "BSc. Mathematics (Final Year)",
+    "email": "theophilus.nyame@umat.edu.gh",
+    "phone": "+233 XX XXX XXXX",
+    "location": "Tarkwa, Ghana",
+    "avatar": "assets/images/profile.jpg",
+    "cvPath": "assets/cv/Theophilus_Nyame_CV.pdf"
+  },
+  "reasons": [
+    {
+      "icon": "fa-square-root-alt",
+      "title": "Strong Mathematical Foundation",
+      "description": "With a BSc. in Mathematics, I bring rigorous analytical thinking and deep statistical knowledge to every data problem — from probability theory to linear algebra and differential equations."
+    },
+    {
+      "icon": "fa-brain",
+      "title": "Analytical Problem Solver",
+      "description": "I don't just run models — I understand them. My approach combines exploratory analysis, domain reasoning, and model interpretability to produce results that make sense and drive action."
+    },
+    {
+      "icon": "fa-chart-line",
+      "title": "Data-Driven Decision Maker",
+      "description": "I design end-to-end pipelines: from data collection and cleaning, through modeling and validation, to clear visualizations and insights that stakeholders can act on immediately."
+    }
+  ],
+  "skills": {
+    "technical": [
+      { "name": "Python", "level": 90 },
+      { "name": "Pandas", "level": 88 },
+      { "name": "NumPy", "level": 87 },
+      { "name": "Scikit-learn", "level": 82 },
+      { "name": "Matplotlib", "level": 85 },
+      { "name": "Seaborn", "level": 83 },
+      { "name": "SQL", "level": 78 },
+      { "name": "Microsoft Excel", "level": 86 },
+      { "name": "Power BI", "level": 75 }
+    ],
+    "datascience": [
+      { "name": "Data Cleaning & Wrangling", "level": 90 },
+      { "name": "Exploratory Data Analysis", "level": 88 },
+      { "name": "Machine Learning", "level": 82 },
+      { "name": "Predictive Modeling", "level": 80 },
+      { "name": "Statistical Analysis", "level": 92 },
+      { "name": "Data Visualization", "level": 87 },
+      { "name": "Model Evaluation & Tuning", "level": 79 }
+    ],
+    "soft": [
+      "Problem Solving",
+      "Research & Inquiry",
+      "Technical Communication",
+      "Teamwork & Collaboration",
+      "Critical Thinking",
+      "Attention to Detail",
+      "Time Management"
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj1",
+      "title": "Environmental Risk Prediction Using ML",
+      "description": "Built a machine learning pipeline to predict environmental risk levels in mining regions using sensor data, weather metrics, and historical incident records. Applied Random Forest and XGBoost classifiers with SHAP-based interpretability.",
+      "tools": ["Python", "Scikit-learn", "XGBoost", "SHAP", "Pandas", "Matplotlib"],
+      "image": "assets/projects/env-risk.jpg",
+      "github": "https://github.com/theophilusnyame",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "id": "proj2",
+      "title": "Student Performance Analysis",
+      "description": "Analyzed academic records of over 1,000 students to identify key predictors of performance. Developed regression models and interactive dashboards that helped faculty understand intervention priorities.",
+      "tools": ["Python", "Pandas", "Seaborn", "Scikit-learn", "Power BI"],
+      "image": "assets/projects/student-perf.jpg",
+      "github": "https://github.com/theophilusnyame",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "id": "proj3",
+      "title": "Sales Data Analytics Dashboard",
+      "description": "Designed an interactive Power BI dashboard for a retail business to track KPIs, seasonal trends, and product performance. Automated ETL pipeline using Python and SQL for real-time reporting.",
+      "tools": ["Power BI", "SQL", "Python", "Excel", "DAX"],
+      "image": "assets/projects/sales-dash.jpg",
+      "github": "https://github.com/theophilusnyame",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "id": "proj4",
+      "title": "Air Quality Prediction Model",
+      "description": "Developed a time-series forecasting model to predict PM2.5 and CO2 levels in urban areas using LSTM neural networks trained on multi-year atmospheric sensor data.",
+      "tools": ["Python", "TensorFlow", "Keras", "Pandas", "NumPy", "Plotly"],
+      "image": "assets/projects/air-quality.jpg",
+      "github": "https://github.com/theophilusnyame",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "id": "proj5",
+      "title": "Water Quality Analysis System",
+      "description": "Applied clustering and classification algorithms to detect anomalies in water quality data from multiple collection points. Visualized risk zones on geographic maps to support water safety decision-making.",
+      "tools": ["Python", "Scikit-learn", "Folium", "Pandas", "Seaborn"],
+      "image": "assets/projects/water-quality.jpg",
+      "github": "https://github.com/theophilusnyame",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "id": "proj6",
+      "title": "Financial Data Analysis",
+      "description": "Conducted exploratory and predictive analysis on stock market data and financial indicators. Built portfolio optimization models using Modern Portfolio Theory and Monte Carlo simulation.",
+      "tools": ["Python", "NumPy", "Pandas", "Matplotlib", "SciPy", "yfinance"],
+      "image": "assets/projects/finance.jpg",
+      "github": "https://github.com/theophilusnyame",
+      "demo": "",
+      "featured": false
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert1",
+      "title": "Python for Data Science & Machine Learning Bootcamp",
+      "issuer": "Udemy / Jose Portilla",
+      "date": "2024",
+      "image": "assets/certificates/python-ds.jpg",
+      "link": "#",
+      "credentialId": ""
+    },
+    {
+      "id": "cert2",
+      "title": "Data Analysis with Python",
+      "issuer": "freeCodeCamp",
+      "date": "2024",
+      "image": "assets/certificates/freecodecamp-da.jpg",
+      "link": "#",
+      "credentialId": ""
+    },
+    {
+      "id": "cert3",
+      "title": "Machine Learning Specialization",
+      "issuer": "Coursera / Andrew Ng",
+      "date": "2023",
+      "image": "assets/certificates/ml-specialization.jpg",
+      "link": "#",
+      "credentialId": ""
+    },
+    {
+      "id": "cert4",
+      "title": "SQL for Data Science",
+      "issuer": "Coursera / UC Davis",
+      "date": "2023",
+      "image": "assets/certificates/sql-ds.jpg",
+      "link": "#",
+      "credentialId": ""
+    }
+  ],
+  "gallery": [
+    { "id": "gal1", "image": "assets/gallery/img1.jpg", "caption": "Data Science Workshop at UMaT" },
+    { "id": "gal2", "image": "assets/gallery/img2.jpg", "caption": "Hackathon Participation 2024" },
+    { "id": "gal3", "image": "assets/gallery/img3.jpg", "caption": "Research Presentation" },
+    { "id": "gal4", "image": "assets/gallery/img4.jpg", "caption": "Coding Session" },
+    { "id": "gal5", "image": "assets/gallery/img5.jpg", "caption": "Team Project Collaboration" },
+    { "id": "gal6", "image": "assets/gallery/img6.jpg", "caption": "Certificate Ceremony" }
+  ],
+  "social": [
+    { "id": "soc1", "platform": "GitHub", "url": "https://github.com/theophilusnyame", "icon": "fab fa-github" },
+    { "id": "soc2", "platform": "LinkedIn", "url": "https://linkedin.com/in/theophilusnyame", "icon": "fab fa-linkedin" },
+    { "id": "soc3", "platform": "Twitter / X", "url": "https://twitter.com/theophilusnyame", "icon": "fab fa-twitter" },
+    { "id": "soc4", "platform": "WhatsApp", "url": "https://wa.me/233XXXXXXXXX", "icon": "fab fa-whatsapp" },
+    { "id": "soc5", "platform": "Email", "url": "mailto:theophilus.nyame@umat.edu.gh", "icon": "fas fa-envelope" }
+  ],
+  "stats": {
+    "projects": 6,
+    "certificates": 4,
+    "skills": 23,
+    "experience": 2
+  }
+}

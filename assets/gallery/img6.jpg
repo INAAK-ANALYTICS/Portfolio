@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#eff6ff"/>
+  <rect x="0" y="0" width="800" height="4" fill="#1d4ed8"/>
+  <!-- Placeholder icon -->
+  <rect x="300" y="210" width="200" height="150" rx="12" fill="#bfdbfe"/>
+  <circle cx="340" cy="250" r="20" fill="#93c5fd"/>
+  <polygon points="300,360 400,260 500,360" fill="#93c5fd" opacity="0.8"/>
+  <!-- Caption bar -->
+  <rect x="0" y="540" width="800" height="60" fill="white" fill-opacity="0.75"/>
+  <text x="400" y="568" text-anchor="middle" fill="#1d4ed8"
+        font-family="Georgia,serif" font-size="14" font-weight="bold">Certificate Ceremony</text>
+  <text x="400" y="588" text-anchor="middle" fill="#94a3b8"
+        font-family="Arial,sans-serif" font-size="10">Replace with your photo in assets/gallery/img6.jpg</text>
+</svg>

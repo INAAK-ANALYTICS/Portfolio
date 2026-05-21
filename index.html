@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Theophilus Nyame - Data Scientist and final-year Mathematics student at UMaT, Tarkwa." />
+  <title>Theophilus Nyame | Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">Theophilus Nyame</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"         class="nav-link active">Home</a></li>
+        <li><a href="#about"        class="nav-link">About</a></li>
+        <li><a href="#skills"       class="nav-link">Skills</a></li>
+        <li><a href="#projects"     class="nav-link">Projects</a></li>
+        <li><a href="#certificates" class="nav-link">Certificates</a></li>
+        <li><a href="#gallery"      class="nav-link">Gallery</a></li>
+        <li><a href="#contact"      class="nav-link">Contact</a></li>
+        <li><a href="#" id="nav-cv-link" class="nav-link nav-cv">Download CV</a></li>
+        <li><a href="admin.html" class="nav-link nav-admin" title="Admin Dashboard">&#9881;</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-container">
+      <div class="hero-text">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 id="hero-name">Theophilus Nyame</h1>
+        <p class="hero-role" id="hero-title">Data Scientist &amp; Mathematics Student</p>
+        <blockquote class="hero-quote" id="hero-tagline">
+          Turning data into insights, and insights into intelligent decisions.
+        </blockquote>
+        <p class="hero-intro" id="hero-bio">
+          Final-year BSc. Mathematics student at the University of Mines and Technology, Tarkwa —
+          with a genuine interest in machine learning, statistical analysis, and making sense of complex data.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#" id="hero-cv-btn" class="btn btn-outline">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="hstat">
+            <strong class="stat-num" data-target="6">0</strong>
+            <span>Projects</span>
+          </div>
+          <div class="hstat">
+            <strong class="stat-num" data-target="4">0</strong>
+            <span>Certificates</span>
+          </div>
+          <div class="hstat">
+            <strong class="stat-num" data-target="2">0</strong>
+            <span>Years Learning</span>
+          </div>
+          <div class="hstat">
+            <strong class="stat-num" data-target="23">0</strong>
+            <span>Skills</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-photo-col">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-ph" id="hero-avatar-ph"><i class="fas fa-user"></i></div>
+          <img id="hero-avatar" class="hero-photo hidden" alt="Theophilus Nyame" />
+        </div>
+        <div class="hero-info-card">
+          <i class="fas fa-graduation-cap"></i>
+          <div>
+            <span class="hcard-title">BSc. Mathematics</span>
+            <span class="hcard-sub" id="hero-university">UMaT, Tarkwa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <span class="section-label">About Me</span>
+      <h2 class="section-title">Who I Am</h2>
+      <div class="about-grid">
+        <div>
+          <p class="about-lead" id="about-bio">Loading...</p>
+          <p class="about-body" id="about-bio2">Loading...</p>
+          <ul class="meta-list">
+            <li><i class="fas fa-university"></i> <span id="about-university">—</span></li>
+            <li><i class="fas fa-graduation-cap"></i> <span id="about-degree">—</span></li>
+            <li><i class="fas fa-map-marker-alt"></i> <span id="about-location">—</span></li>
+            <li><i class="fas fa-envelope"></i> <a id="about-email" href="#">—</a></li>
+          </ul>
+          <div class="tag-row">
+            <span>Data Science</span><span>Machine Learning</span>
+            <span>Statistical Analysis</span><span>Predictive Modeling</span>
+            <span>Python</span><span>Applied Mathematics</span>
+          </div>
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-primary">See Projects</a>
+            <a href="#" id="about-cv-btn" class="btn btn-outline">Download CV</a>
+          </div>
+        </div>
+        <div class="about-right">
+          <div class="profile-photo-wrap">
+            <div class="profile-photo-ph" id="about-avatar-ph"><i class="fas fa-user"></i></div>
+            <img id="about-avatar" class="profile-photo hidden" alt="Theophilus Nyame" />
+          </div>
+          <div class="reasons-list" id="reasons-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <span class="section-label">What I Know</span>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="tab-row" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true"  data-tab="technical">Technical</button>
+        <button class="tab"        role="tab" aria-selected="false" data-tab="datascience">Data Science</button>
+        <button class="tab"        role="tab" aria-selected="false" data-tab="soft">Soft Skills</button>
+      </div>
+      <div class="tab-panel active" id="panel-technical"  role="tabpanel">
+        <div class="bars-grid" id="skills-technical"></div>
+      </div>
+      <div class="tab-panel" id="panel-datascience" role="tabpanel">
+        <div class="bars-grid" id="skills-datascience"></div>
+      </div>
+      <div class="tab-panel" id="panel-soft" role="tabpanel">
+        <div class="soft-tags" id="skills-soft"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <span class="section-label">My Work</span>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">A selection of data science and machine learning projects.</p>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="section">
+    <div class="container">
+      <span class="section-label">Credentials</span>
+      <h2 class="section-title">Certificates</h2>
+      <div class="certs-grid" id="certs-grid"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">Photos</h2>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <img class="lb-img" id="lbImg" alt="" />
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <span class="section-label">Say Hello</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Open to collaborations, internships, and data problems worth solving.</p>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <p>Whether you have a project idea, a research question, or just want to connect — feel free to reach out. I try to respond within a day or two.</p>
+          <div class="contact-items">
+            <a id="contact-email" href="#" class="contact-item">
+              <i class="fas fa-envelope"></i><span id="contact-email-text">—</span>
+            </a>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i><span id="contact-location">Tarkwa, Ghana</span>
+            </div>
+          </div>
+          <div class="social-links" id="social-links" aria-label="Social media links"></div>
+        </div>
+        <div class="contact-right">
+          <!--
+            FORMSPREE SETUP:
+            1. Create a free account at https://formspree.io
+            2. Create a new form and copy the endpoint URL
+            3. Replace action="mailto:..." with action="https://formspree.io/f/YOUR_ID"
+            4. Change method to post, remove enctype
+          -->
+          <form id="contactForm"
+                class="contact-form"
+                action="mailto:theophilus.nyame@umat.edu.gh"
+                method="post"
+                enctype="text/plain">
+            <div class="field">
+              <label for="c-name">Your Name</label>
+              <input type="text" id="c-name" name="name" placeholder="John Doe" required />
+            </div>
+            <div class="field">
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" name="email" placeholder="john@example.com" required />
+            </div>
+            <div class="field">
+              <label for="c-subject">Subject</label>
+              <input type="text" id="c-subject" name="subject" placeholder="Project collaboration, internship, etc." />
+            </div>
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="5" placeholder="Tell me about your project or inquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message</button>
+            <p class="form-note">
+              This form opens your email client. To receive messages directly online, connect Formspree (see the code comment above).
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-name">Theophilus Nyame</p>
+          <p class="footer-sub">Data Scientist · UMaT, Tarkwa</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+        <div class="footer-social" id="footer-social"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year">2026</span> Theophilus Nyame. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

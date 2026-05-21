@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#eff6ff"/>
+  <rect x="0" y="0" width="800" height="4" fill="#1e40af"/>
+  <!-- Grid lines -->
+  <line x1="80" y1="360" x2="720" y2="360" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="300" x2="720" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="240" x2="720" y2="240" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="80" y1="180" x2="720" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Bars -->
+  <rect x="120" y="260" width="60" height="100" fill="#93c5fd" rx="3"/>
+  <rect x="220" y="200" width="60" height="160" fill="#1e40af" opacity="0.7" rx="3"/>
+  <rect x="320" y="230" width="60" height="130" fill="#93c5fd" rx="3"/>
+  <rect x="420" y="170" width="60" height="190" fill="#1e40af" rx="3"/>
+  <rect x="520" y="210" width="60" height="150" fill="#93c5fd" rx="3"/>
+  <rect x="620" y="185" width="60" height="175" fill="#1e40af" opacity="0.8" rx="3"/>
+  <!-- Title -->
+  <rect x="80" y="390" width="640" height="40" rx="0" fill="white" fill-opacity="0.6"/>
+  <text x="400" y="414" text-anchor="middle" fill="#1e40af"
+        font-family="Georgia,serif" font-size="14" font-weight="bold">Financial Data Analysis</text>
+  <text x="400" y="430" text-anchor="middle" fill="#94a3b8"
+        font-family="Arial,sans-serif" font-size="10">Add project screenshot to assets/projects/finance.jpg</text>
+</svg>
